@@ -67,7 +67,7 @@
             />
 
         <Button
-            android:id="@+id/registerButton"
+            android:id="@+id/gotoRegisterButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Go to register page NOTHING CONNECTED YET DOES NOT WORK "

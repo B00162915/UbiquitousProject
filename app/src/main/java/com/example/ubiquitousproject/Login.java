@@ -21,7 +21,7 @@ public class Login extends AppCompatActivity {
         email = findViewById(R.id.loginEmail);
         password = findViewById(R.id.loginPassword);
         loginButton = findViewById(R.id.loginButton);
-        registerButton = findViewById(R.id.registerButton);
+        registerButton = findViewById(R.id.gotoRegisterButton);
 
         loginButton.setOnClickListener(v -> loginUser());
         //register doesnt work yet still gotta make that page
