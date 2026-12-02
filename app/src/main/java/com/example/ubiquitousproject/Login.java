@@ -25,7 +25,6 @@ public class Login extends AppCompatActivity {
         registerButton = findViewById(R.id.gotoRegisterButton);
 
         loginButton.setOnClickListener(v -> loginUser());
-        //register doesnt work yet still gotta make that page
         registerButton.setOnClickListener(v -> {
             Intent intent = new Intent(Login.this, Register.class);
             startActivity(intent);

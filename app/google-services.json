@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1075889686594",
+    "project_id": "ubiquitousproject-84f7c",
+    "storage_bucket": "ubiquitousproject-84f7c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1075889686594:android:bfc013569936bcd69a85db",
+        "android_client_info": {
+          "package_name": "com.example.ubiquitousproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHP3mXyxbt0q2RnTOhvS88RuO2-0Q_5AU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

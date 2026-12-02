@@ -1,5 +1,6 @@
 package com.example.ubiquitousproject;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -53,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         displayEvents();
+
+        startActivity(new Intent(MainActivity.this, Login.class));
     }
 
     private void displayEvents(){
