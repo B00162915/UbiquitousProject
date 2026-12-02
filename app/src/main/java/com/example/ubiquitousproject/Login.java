@@ -1,5 +1,6 @@
 package com.example.ubiquitousproject;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -25,7 +26,10 @@ public class Login extends AppCompatActivity {
 
         loginButton.setOnClickListener(v -> loginUser());
         //register doesnt work yet still gotta make that page
-        registerButton.setOnClickListener(v -> Toast.makeText(this, "Register Button", Toast.LENGTH_SHORT).show());
+        registerButton.setOnClickListener(v -> {
+            Intent intent = new Intent(Login.this, Register.class);
+            startActivity(intent);
+        });
     }
 
     private void loginUser(){
