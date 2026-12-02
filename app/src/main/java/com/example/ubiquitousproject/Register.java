@@ -10,6 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Register extends AppCompatActivity {
     private EditText name;
@@ -18,6 +22,7 @@ public class Register extends AppCompatActivity {
     private Button registerButton;
     private Button loginButton;
     private FirebaseAuth auth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState){
@@ -31,6 +36,7 @@ public class Register extends AppCompatActivity {
         loginButton = findViewById(R.id.gotoLoginButton);
 
         auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         registerButton.setOnClickListener(v -> registerUser());
         loginButton.setOnClickListener(v -> finish());
@@ -60,10 +66,20 @@ public class Register extends AppCompatActivity {
                                 .build();
 
                         user.updateProfile(userProfileChangeRequest);
-                    }
 
-                    Toast.makeText(this, "Account created", Toast.LENGTH_SHORT).show();
-                    finish();
+                        Map<String, Object> userData = new HashMap<>();
+                        userData.put("name", nameStr);
+                        userData.put("email", emailStr);
+                        userData.put("role", "user");
+
+                        db.collection("users").document(user.getUid()).set(userData).addOnSuccessListener(v -> {
+                            Toast.makeText(this, "Account Created", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }).addOnFailureListener(e -> {
+                            registerButton.setEnabled(true);
+                            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                        });
+                    }
                 }
                 else{
                     String error = task.getException() != null ? task.getException().getMessage() : "Registration failed";
