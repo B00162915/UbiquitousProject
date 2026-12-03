@@ -30,8 +30,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.title.setText(event.getTitle());
         holder.category.setText(event.getCategory());
         holder.desc.setText(event.getDesc());
-        holder.date.setText(event.getDate());
-        holder.location.setText(event.getLocation());
+        holder.date.setText(event.getStart());
+        holder.location.setText(event.getVenueName());
     }
 
     @Override

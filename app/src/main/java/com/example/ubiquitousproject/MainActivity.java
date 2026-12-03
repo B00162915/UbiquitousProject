@@ -9,6 +9,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.util.Log;
 import android.widget.*;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -21,12 +24,14 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
     private EditText searchbar;
     private Button searchButton;
     private RecyclerView eventsRecyclerView;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         searchbar = findViewById(R.id.searchbar);
         searchButton = findViewById(R.id.searchButton);
         eventsRecyclerView = findViewById(R.id.eventsRecyclerView);
+        db = FirebaseFirestore.getInstance();
 
         searchButton.setOnClickListener(v -> {
             String searchText = searchbar.getText().toString();
@@ -51,72 +57,85 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void displayEvents(){
-        List<Event> eventList = loadEvents();
-
-        EventAdapter adapter = new EventAdapter(eventList);
-
         eventsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        eventsRecyclerView.setAdapter(adapter);
+
+        db.collection("events").get().addOnSuccessListener(querySnapshot -> {
+            List<Event> eventList = new ArrayList<>();
+
+            for(QueryDocumentSnapshot document : querySnapshot){
+                try{
+                    Map<String, Object> eventData = document.getData();
+
+                    String eventID = document.getId();
+                    String title = getStringValue(eventData, "title");
+                    String desc = getStringValue(eventData, "description");
+                    String category = getStringValue(eventData, "category");
+
+                    Map<String, Object> partner = (Map<String, Object>) eventData.get("partner_organization");
+                    String partnerID = getStringValue(partner, "partner_id");
+                    String partnerName = getStringValue(partner, "name");
+                    String contactEmail = getStringValue(partner, "contact_email");
+
+                    Map<String, Object> dateTime = (Map<String, Object>) eventData.get("datetime");
+                    String start = getStringValue(dateTime, "start");
+                    String end = getStringValue(dateTime, "end");
+                    String recurrence = getStringValue(dateTime, "recurrence");
+
+                    Map<String, Object> location = (Map<String, Object>) eventData.get("location");
+                    String venueName = getStringValue(dateTime, "venue_name");
+                    String address = getStringValue(dateTime, "address");
+                    String eircode = getStringValue(dateTime, "eircode");
+                    String area = getStringValue(dateTime, "area");
+
+                    Map<String, Object> coordinates = (Map<String, Object>) eventData.get("coordinates");
+                    double latitude = getNumberValue(coordinates, "lat").doubleValue();
+                    double longitude = getNumberValue(coordinates, "lng").doubleValue();
+
+                    int capacity = getNumberValue(eventData, "capacity").intValue();
+                    boolean isFree = Boolean.TRUE.equals(eventData.get("is_free"));
+
+                    List<String> accessibility = new ArrayList<>();
+                    Object accessiblityData = eventData.get("accessibility");
+                    if(accessiblityData instanceof List<?>){
+                        for(Object item : (List<?>) accessiblityData){
+                            accessibility.add(String.valueOf(item));
+                        }
+                    }
+
+                    Event event = new Event(eventID, title, desc, category,
+                            partnerID, partnerName, contactEmail,
+                            start, end, recurrence,
+                            venueName, address, eircode, area,
+                            latitude, longitude, capacity, isFree, accessibility);
+
+                    eventList.add(event);
+                }
+                catch(Exception e){
+                    Log.e("Event loading", "Error getting event " + document.getId(), e);
+                }
+            }
+
+            EventAdapter adapter = new EventAdapter(eventList);
+            eventsRecyclerView.setAdapter(adapter);
+
+            Toast.makeText(this, eventList.size() + "events loaded", Toast.LENGTH_SHORT).show();
+        }).addOnFailureListener(e -> {
+            Log.e("Event loading", "Error", e);
+            Toast.makeText(this, "Couldnt load event", Toast.LENGTH_SHORT).show();
+        });
     }
 
-    private List<Event> loadEvents(){
-        List<Event> eventList = new ArrayList<>();
-
-        try {
-
-            InputStream inputStream = getAssets().open("community_events.json");
-
-            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
-
-            StringBuilder jsonText = new StringBuilder();
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                jsonText.append(line);
-            }
-            reader.close();
-
-            JSONArray jsonArray = new JSONArray(jsonText.toString());
-
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject eventObject = jsonArray.getJSONObject(i);
-
-                String title = eventObject.optString("title");
-                String desc = eventObject.optString("desc");
-                String category = eventObject.optString("category");
-                JSONObject datetime = eventObject.getJSONObject("datetime");
-                String date = formatDate(datetime.optString("start"));
-                JSONObject location = eventObject.getJSONObject("location");
-                String venue = location.optString("venueName");
-
-                Event event = new Event(title, desc, date, venue, category);
-
-                eventList.add(event);
-            }
+    private String getStringValue(Map<String, Object> data, String key) {
+        if (data == null || data.get(key) == null) {
+            return "";
         }
-        catch(Exception e){
-            Log.e("Event loading", "Error reading json", e);
-
-            Toast.makeText(this, "Couldnt load events", Toast.LENGTH_SHORT).show();
-        }
-
-        return eventList;
+        return String.valueOf(data.get(key));
     }
 
-    private String formatDate(String dateString){
-        try {
-            String dateString1 = dateString.substring(0, 10);
-            SimpleDateFormat simpleDateFormatInput = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-            SimpleDateFormat simpleDateFormatOutput = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
-            Date date = simpleDateFormatInput.parse(dateString1);
-
-            if (date != null) {
-                return simpleDateFormatOutput.format(date);
-            }
-        } catch (Exception e) {
-            Log.e("Event loading", "Couldnt format date", e);
+    private Number getNumberValue(Map<String, Object> data, String key){
+        if(data == null || !(data.get(key) instanceof Number)){
+            return 0;
         }
-
-        return dateString;
+        return (Number) data.get(key);
     }
 }
