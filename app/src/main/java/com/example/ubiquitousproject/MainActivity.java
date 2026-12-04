@@ -82,12 +82,12 @@ public class MainActivity extends AppCompatActivity {
                     String recurrence = getStringValue(dateTime, "recurrence");
 
                     Map<String, Object> location = (Map<String, Object>) eventData.get("location");
-                    String venueName = getStringValue(dateTime, "venue_name");
-                    String address = getStringValue(dateTime, "address");
-                    String eircode = getStringValue(dateTime, "eircode");
-                    String area = getStringValue(dateTime, "area");
+                    String venueName = getStringValue(location, "venue_name");
+                    String address = getStringValue(location, "address");
+                    String eircode = getStringValue(location, "eircode");
+                    String area = getStringValue(location, "area");
 
-                    Map<String, Object> coordinates = (Map<String, Object>) eventData.get("coordinates");
+                    Map<String, Object> coordinates = (Map<String, Object>) location.get("coordinates");
                     double latitude = getNumberValue(coordinates, "lat").doubleValue();
                     double longitude = getNumberValue(coordinates, "lng").doubleValue();
 
@@ -115,7 +115,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            EventAdapter adapter = new EventAdapter(eventList);
+            EventAdapter adapter = new EventAdapter(eventList, MainActivity.this);
             eventsRecyclerView.setAdapter(adapter);
 
             Toast.makeText(this, eventList.size() + "events loaded", Toast.LENGTH_SHORT).show();

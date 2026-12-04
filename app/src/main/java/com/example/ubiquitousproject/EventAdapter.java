@@ -1,5 +1,7 @@
 package com.example.ubiquitousproject;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,8 +14,10 @@ import java.util.List;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
     private List<Event> eventList;
-    public EventAdapter(List<Event> eventList){
+    private Context context;
+    public EventAdapter(List<Event> eventList, Context context){
         this.eventList = eventList;
+        this.context = context;
     }
 
     @NonNull
@@ -32,6 +36,35 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.desc.setText(event.getDesc());
         holder.date.setText(event.getStart());
         holder.location.setText(event.getVenueName());
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, EventInfo.class);
+
+            intent.putExtra("title", event.getTitle());
+            intent.putExtra("category", event.getCategory());
+            intent.putExtra("desc", event.getDesc());
+
+            intent.putExtra("start", event.getStart());
+            intent.putExtra("end", event.getEnd());
+            intent.putExtra("recurrence", event.getRecurrence());
+
+            intent.putExtra("partner", event.getPartnerName());
+            intent.putExtra("contact", event.getContactEmail());
+
+            intent.putExtra("venue", event.getVenueName());
+            intent.putExtra("address", event.getAddress());
+            intent.putExtra("eircode", event.getEircode());
+            intent.putExtra("area", event.getArea());
+
+            intent.putExtra("latitude", event.getLatitude());
+            intent.putExtra("longitude", event.getLongitude());
+
+            intent.putExtra("capacity", event.getCapacity());
+            intent.putExtra("isFree", event.isFree());
+            intent.putExtra("accessibility", event.getAccessibility() == null ? "" : String.join(", ", event.getAccessibility()));
+
+            context.startActivity(intent);
+        });
     }
 
     @Override
