@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Event"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp"
+            />
+
+        <EditText
+            android:id="@+id/addEventID"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Event ID (evt_dub_00X)"
+            />
+
+        <EditText
+            android:id="@+id/addTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Title"
+            />
+
+        <EditText
+            android:id="@+id/addDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Description"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            />
+
+        <EditText
+            android:id="@+id/addCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Category"
+            />
+
+        <EditText
+            android:id="@+id/addStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Start Time (YYYY-MM-DD-hh-mm-ss)"
+            />
+
+        <EditText
+            android:id="@+id/addEnd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="End Time (YYYY-MM-DD-hh-mm-ss)"
+            />
+
+        <EditText
+            android:id="@+id/addRecurrence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Recurrence"
+            />
+
+        <EditText
+            android:id="@+id/addPartnerID"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Partner ID (org_10X)"
+            />
+
+        <EditText
+            android:id="@+id/addPartnerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Partner Name"
+            />
+
+        <EditText
+            android:id="@+id/addContactEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Contact info"
+            android:inputType="textEmailAddress"
+            />
+
+        <EditText
+            android:id="@+id/addVenue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Venue"
+            />
+
+        <EditText
+            android:id="@+id/addAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Address"
+            />
+
+        <EditText
+            android:id="@+id/addEircode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Eircode"
+            />
+
+        <EditText
+            android:id="@+id/addArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Area"
+            />
+
+        <EditText
+            android:id="@+id/addLatitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Latitude"
+            android:inputType="numberDecimal"
+            />
+
+        <EditText
+            android:id="@+id/addLongitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Longitude"
+            android:inputType="numberDecimal"
+            />
+
+        <EditText
+            android:id="@+id/addCapacity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Capacity"
+            android:inputType="number"
+            />
+
+        <CheckBox
+            android:id="@+id/addIsFree"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Free Event"
+            />
+
+        <EditText
+            android:id="@+id/addAccessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Accessibility (Separate with , )"
+            />
+
+        <Button
+            android:id="@+id/saveButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            />
+
+    </LinearLayout>
+</ScrollView>
