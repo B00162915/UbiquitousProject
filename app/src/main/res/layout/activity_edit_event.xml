@@ -163,11 +163,12 @@
             android:text="Save"
             />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/editEventsRecyclerView"
+        <Button
+            android:id="@+id/deleteButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="true"
+            android:text="Delete Event"
+            android:layout_marginTop="8dp"
             />
 
     </LinearLayout>

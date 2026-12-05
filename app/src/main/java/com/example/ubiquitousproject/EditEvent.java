@@ -1,5 +1,6 @@
 package com.example.ubiquitousproject;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -40,9 +41,9 @@ public class EditEvent extends AppCompatActivity {
     private CheckBox isFree;
     private EditText accessibility;
     private Button saveButton;
+    private Button deleteButton;
 
     private FirebaseFirestore db;
-    private RecyclerView eventsRecyclerView;
     private String oldEventID;
 
     @Override
@@ -76,7 +77,9 @@ public class EditEvent extends AppCompatActivity {
         capacity = findViewById(R.id.editCapacity);
         isFree = findViewById(R.id.editIsFree);
         accessibility = findViewById(R.id.editAccessibility);
+
         saveButton = findViewById(R.id.saveButton);
+        deleteButton = findViewById(R.id.deleteButton);
 
         oldEventID = getIntent().getStringExtra("eventID");
 
@@ -87,9 +90,8 @@ public class EditEvent extends AppCompatActivity {
         }
 
         saveButton.setOnClickListener(v -> editEvent());
+        deleteButton.setOnClickListener(v -> confirmDelete());
 
-        eventsRecyclerView = findViewById(R.id.editEventsRecyclerView);
-        eventsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         loadEvents();
     }
 
@@ -241,6 +243,27 @@ public class EditEvent extends AppCompatActivity {
         }).addOnFailureListener(e -> {
             saveButton.setEnabled(true);
             Toast.makeText(this, "Failed to add event " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void confirmDelete(){
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Event")
+                .setMessage("Are you sure you want to delete this event")
+                .setPositiveButton("Delete", ((dialog, which) -> deleteEvent()))
+                .setNegativeButton("Cancel", ((dialog, which) -> dialog.dismiss()))
+                .show();
+    }
+
+    private void deleteEvent(){
+        deleteButton.setEnabled(false);
+
+        db.collection("events").document(oldEventID).delete().addOnSuccessListener(v -> {
+            Toast.makeText(this, "Event Deleted", Toast.LENGTH_SHORT).show();
+            finish();
+        }).addOnFailureListener(e -> {
+            deleteButton.setEnabled(true);
+            Toast.makeText(this, "Failed to delete event " + e.getMessage(), Toast.LENGTH_SHORT).show();
         });
     }
 }
