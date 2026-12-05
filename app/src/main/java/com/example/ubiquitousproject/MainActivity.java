@@ -115,7 +115,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            EventAdapter adapter = new EventAdapter(eventList, MainActivity.this);
+            EventAdapter adapter = new EventAdapter(eventList, MainActivity.this, false);
             eventsRecyclerView.setAdapter(adapter);
 
             Toast.makeText(this, eventList.size() + "events loaded", Toast.LENGTH_SHORT).show();

@@ -96,7 +96,7 @@ public class ManageEvents extends AppCompatActivity {
                 }
             }
 
-            EventAdapter adapter = new EventAdapter(eventList, ManageEvents.this);
+            EventAdapter adapter = new EventAdapter(eventList, ManageEvents.this, true);
             eventsRecyclerView.setAdapter(adapter);
 
             Toast.makeText(this, eventList.size() + "events loaded", Toast.LENGTH_SHORT).show();

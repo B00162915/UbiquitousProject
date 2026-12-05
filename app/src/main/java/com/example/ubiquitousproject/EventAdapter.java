@@ -15,9 +15,11 @@ import java.util.List;
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
     private List<Event> eventList;
     private Context context;
-    public EventAdapter(List<Event> eventList, Context context){
+    private boolean isAdmin;
+    public EventAdapter(List<Event> eventList, Context context, boolean isAdmin){
         this.eventList = eventList;
         this.context = context;
+        this.isAdmin = isAdmin;
     }
 
     @NonNull
@@ -38,32 +40,39 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.location.setText(event.getVenueName());
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, EventInfo.class);
+            if(isAdmin){
+                Intent intent = new Intent(context, EditEvent.class);
+                intent.putExtra("eventID", event.getEventID());
+                context.startActivity(intent);
+            }
+            else {
+                Intent intent = new Intent(context, EventInfo.class);
 
-            intent.putExtra("title", event.getTitle());
-            intent.putExtra("category", event.getCategory());
-            intent.putExtra("desc", event.getDesc());
+                intent.putExtra("title", event.getTitle());
+                intent.putExtra("category", event.getCategory());
+                intent.putExtra("desc", event.getDesc());
 
-            intent.putExtra("start", event.getStart());
-            intent.putExtra("end", event.getEnd());
-            intent.putExtra("recurrence", event.getRecurrence());
+                intent.putExtra("start", event.getStart());
+                intent.putExtra("end", event.getEnd());
+                intent.putExtra("recurrence", event.getRecurrence());
 
-            intent.putExtra("partner", event.getPartnerName());
-            intent.putExtra("contact", event.getContactEmail());
+                intent.putExtra("partner", event.getPartnerName());
+                intent.putExtra("contact", event.getContactEmail());
 
-            intent.putExtra("venue", event.getVenueName());
-            intent.putExtra("address", event.getAddress());
-            intent.putExtra("eircode", event.getEircode());
-            intent.putExtra("area", event.getArea());
+                intent.putExtra("venue", event.getVenueName());
+                intent.putExtra("address", event.getAddress());
+                intent.putExtra("eircode", event.getEircode());
+                intent.putExtra("area", event.getArea());
 
-            intent.putExtra("latitude", event.getLatitude());
-            intent.putExtra("longitude", event.getLongitude());
+                intent.putExtra("latitude", event.getLatitude());
+                intent.putExtra("longitude", event.getLongitude());
 
-            intent.putExtra("capacity", event.getCapacity());
-            intent.putExtra("isFree", event.isFree());
-            intent.putExtra("accessibility", event.getAccessibility() == null ? "" : String.join(", ", event.getAccessibility()));
+                intent.putExtra("capacity", event.getCapacity());
+                intent.putExtra("isFree", event.isFree());
+                intent.putExtra("accessibility", event.getAccessibility() == null ? "" : String.join(", ", event.getAccessibility()));
 
-            context.startActivity(intent);
+                context.startActivity(intent);
+            }
         });
     }
 
